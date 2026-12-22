@@ -16,7 +16,7 @@ current_level = 2
 xp_to_next = 1
 you_care = False
 trainer_faint = False
-xp_share_on = False
+xp_share_on = True
 ot = True
 diff_lang = False
 lucky_egg = False
@@ -76,15 +76,15 @@ if st.segmented_control('Need Help for finding Average Level?', 'Help'):
     st.markdown('You can find this number here: https://bulbapedia.bulbagarden.net/wiki/Kalos_Route_1 or https://bulbapedia.bulbagarden.net/wiki/Hoenn_Route_101.')
     st.markdown('Go to the route (Scroll to the very bottom of page), find the encounter and it\'s average level.')
 
-if st.toggle("Advanced Controls (Lucky Egg, OT, High Affection, and etc)"):
+if st.toggle("Advanced Controls (Lucky Egg, OT, High Affection, Exp Share, and etc)"):
     if st.toggle(f"Does your {pokemon_train} Have a Lucky Egg?"):
         lucky_egg = True
-    if st.toggle("Is the Exp. Share OFF? (Leave OFF if Exp Share is ON)"):
+    if st.toggle("Is the Exp. Share OFF? (Leave switch off if Exp Share is ON)"):
         xp_share_on = False
     if st.toggle(f"Does {pokemon_train} only stay in the party during Training?"):
         was_in_battle = False
     
-    if was_in_battle == False and xp_share_on == False:
+    if (was_in_battle == False and xp_share_on == False):
         st.markdown(
             """:red[Pokemon will get no exp from battle, use it in battle or turn on exp share.]"""
         )
