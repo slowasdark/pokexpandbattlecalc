@@ -1,7 +1,7 @@
 import streamlit as st
 import math
 which_calc = 'Gen 6 # of Battles to # Level Calculators'
-which_calc = st.segmented_control('Calculators', ['Gen 6 # of Battles to # Level Calculators', 'Gen 6 Battle Exp Calculator'])
+which_calc = st.segmented_control('Calculators', ['Gen 6 Battles to a Level', 'Gen 6 Battle Experience'])
 if which_calc == 'Gen 6 # of Battles to # Level Calculators':
         
     was_in_battle = True
