@@ -1,14 +1,14 @@
 import streamlit as st
 import math
 # XP Formulas
-        def get_xp_fast(current_level: int) -> int:
+def get_xp_fast(current_level: int) -> int:
            if (current_level < 0):
               xp = 0
               return xp   
            xp = math.trunc((4*(current_level)**3)/5)
            return xp
     
-        def get_xp_med_fast(current_level: int) -> int:
+def get_xp_med_fast(current_level: int) -> int:
            if (current_level < 0):
               xp = 0
               return xp  
@@ -18,7 +18,7 @@ import math
            xp = math.trunc((current_level)**3)
            return xp
     
-        def get_xp_med_slow(current_level: int) -> int:
+def get_xp_med_slow(current_level: int) -> int:
            if (current_level < 0):
               xp = 0
               return xp
@@ -28,7 +28,7 @@ import math
            xp = math.trunc(((6/5)*(current_level)**3)-(15*(current_level)**2)+(100*current_level)-140)
            return xp
     
-        def get_xp_slow(current_level: int) -> int:
+def get_xp_slow(current_level: int) -> int:
            if (current_level < 0):
               xp = 0
               return xp 
@@ -38,7 +38,7 @@ import math
            xp = math.trunc((5*(current_level)**3)/4)
            return xp
     
-        def get_xp_erratic(current_level: int) -> int:
+ def get_xp_erratic(current_level: int) -> int:
            if (current_level < 0):
               xp = 0
               return xp   
@@ -52,7 +52,7 @@ import math
               xp = math.trunc(((current_level**3)*(160-current_level))/100)
            return xp
     
-        def get_xp_fluctuating(current_level: int) -> int:
+def get_xp_fluctuating(current_level: int) -> int:
            if (current_level < 0):
               xp = 0
               return xp   
@@ -65,7 +65,7 @@ import math
            return xp
     
         #you_care meaning, does user care about xp already in level.
-        def xp_needed(current_level:int, wanted_level:int, xp_type:str, xp_to_next:int, you_care:bool):
+def xp_needed(current_level:int, wanted_level:int, xp_type:str, xp_to_next:int, you_care:bool):
            if you_care == True:
               if xp_type == "Fast":
                  xp_needed = (get_xp_fast(wanted_level) - get_xp_fast(current_level+1)) + xp_to_next
@@ -93,7 +93,7 @@ import math
               elif xp_type == "Erratic":
                  xp_needed =(get_xp_erratic(wanted_level) - get_xp_erratic(current_level))        
            return xp_needed
-        def gen_six_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, diff_lang: bool, lucky_egg:bool, past_evo_level:bool, high_friendship:bool, exp_opower:int) -> int:
+def gen_six_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, diff_lang: bool, lucky_egg:bool, past_evo_level:bool, high_friendship:bool, exp_opower:int) -> int:
        
            if trainer_faint == True:
               trainer_faint_mult = 1.5
