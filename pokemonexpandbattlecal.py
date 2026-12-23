@@ -166,10 +166,13 @@ xp_types_dict = {'Bulbasaur': 'Medium Slow', 'Ivysaur': 'Medium Slow', 'Venusaur
 
 
 which_calc = st.segmented_control('Calculators', ['Gen 6 Battles to a Level', 'Gen 6 Battle Experience'])
-st.markdown(':green[No Generative AI was used in the creation of this calculator in any way.]')
-st.markdown(':green[All Data Comes from Bulbagarden under the Attribution-NonCommercial-ShareAlike 2.5 Generic Deed.]')
-st.markdown(':orange[This Calculator is not associatied, affiliated or otherwise with The Pokemon Company International, or any of it\'s shareholders]')
+dis_count = 0
+while dis_count == 0:
+   st.markdown(':green[No Generative AI was used in the creation of these calculators in any way.]')
+   st.markdown(':green[All Data Comes from Bulbagarden under the Attribution-NonCommercial-ShareAlike 2.5 Generic Deed.]')
+   st.markdown(':orange[This Calculator is not associatied, affiliated or otherwise with The Pokemon Company International, or any of it\'s shareholders]')
 if which_calc == 'Gen 6 Battles to a Level':
+    dis_count = 1
     current_level = 2
     xp_to_next = 1
     you_care = False
@@ -299,6 +302,7 @@ if which_calc == 'Gen 6 Battles to a Level':
     
 
 elif which_calc == 'Gen 6 Battle Experience':
+   dis_count = 1
    current_level = 2
    xp_to_next = 1
    you_care = False
