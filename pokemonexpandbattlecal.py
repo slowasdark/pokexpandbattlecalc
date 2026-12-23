@@ -238,7 +238,7 @@ if which_calc == 'Gen 1 Battles to a Level':
         faint_level = int(faint_level)
     
    if st.segmented_control('Need Help for finding Average Level?', 'Help'):
-        st.markdown('You can find this number here: https://bulbapedia.bulbagarden.net/wiki/Kalos_Route_1 or https://bulbapedia.bulbagarden.net/wiki/Hoenn_Route_101.')
+        st.markdown('You can find this number here: https://bulbapedia.bulbagarden.net/wiki/Kanto_Route_1.')
         st.markdown(':yellow[Go to the route (Scroll to the very bottom of page), find the encounter and it\'s average level.]')
 if which_calc == 'Gen 6 Battles to a Level':
     
