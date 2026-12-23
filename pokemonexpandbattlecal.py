@@ -1,5 +1,17 @@
 import streamlit as st
 import math
+current_level = 2
+xp_to_next = 1
+you_care = False
+trainer_faint = False
+xp_share_on = True
+ot = True
+diff_lang = False
+lucky_egg = False
+past_evo_level = False
+high_friendship = False
+exp_opower_name = 'None'
+exp_opower = 0
 # XP Formulas
 def get_xp_fast(current_level: int) -> int:
    if (current_level < 0):
