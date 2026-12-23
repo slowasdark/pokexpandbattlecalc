@@ -5,4 +5,5 @@ This Calculator is not associatied, affiliated or otherwise with The Pokemon Com
 
 2026-12-22
 - Launch of Calculator
-- Has Gen 6 Battle Calculator.
+- Gen 6 Battle to any Level Calculator.
+- Gen 6 Battle Experience Calculator.
