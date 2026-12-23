@@ -189,7 +189,7 @@ def gen_one_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_bat
 
 
 
-st.image(pokemon-text-box.png)
+st.image('pokemon-text-box.png')
 which_calc = st.segmented_control('Calculators', ['Gen 6 Battles to a Level', 'Gen 6 Battle Experience'])
 st.markdown(':green[No Generative AI was used in the creation of these calculators in any way.]')
 st.markdown(':green[All Data Comes from Bulbagarden under the Attribution-NonCommercial-ShareAlike 2.5 Generic Deed.]')
