@@ -176,7 +176,7 @@ def gen_one_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_bat
             return xp_gained_in_battle
       elif was_in_battle == True and xp_share_on == True:
             
-            xp_gained_in_battle = math.trunc((((species_base/(num_of_poke_in_battle))*faint_level)/7)*trainer_faint_mult*ot_mult*lucky_egg_mult)
+            xp_gained_in_battle = math.trunc((((species_base/(num_of_poke_in_battle*2))*faint_level)/7)*trainer_faint_mult*ot_mult*lucky_egg_mult)
             
             xp_gained_in_battle_exp_all = math.trunc((((species_base/((num_of_poke_in_party*num_of_poke_in_battle*2)))*faint_level)/7)*trainer_faint_mult*ot_mult*lucky_egg_mult)
             
