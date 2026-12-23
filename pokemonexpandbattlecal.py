@@ -301,6 +301,39 @@ elif which_calc == 'Gen 6 Battle Experience':
         faint_level = 50
    else:
         faint_level = int(faint_level)
+   if st.toggle("Advanced Controls (Lucky Egg, OT, High Affection, Exp Share, and etc)"):
+        if st.toggle(f"Does your {pokemon_train} Have a Lucky Egg?"):
+            lucky_egg = True
+        if st.toggle("Is the Exp. Share OFF? (Leave switch off if Exp Share is ON)"):
+            xp_share_on = False
+        if st.toggle(f"Does {pokemon_train} only stay in the party during Training?"):
+            was_in_battle = False
+        
+        if (was_in_battle == False and xp_share_on == False):
+            st.markdown(
+                """:red[Pokemon will get no exp from battle, use it in battle or turn on exp share.]"""
+            )
+        if st.toggle(f"Are these {enemy_pokemon} owned by a Trainer?"):
+            trainer_faint = True
+        if st.toggle(f"Are you NOT the Original Trainer of {pokemon_train}?"):
+            ot = False
+            if st.toggle(f"Is Bulbasaur from a Different Language Game?"):
+                diff_lang = True
+        if st.toggle(f"Does {pokemon_train} have high affection with you? (At least 2 hearts in Poke-amie)"):
+            high_friendship = True
+        exp_opower_name = st.selectbox("Which O-Power is in effect?", ['None', "Exp. Point Power Level 1", "Exp. Point Power Level 2", "Exp. Point Power Level 3/S/MAX"])
+        
+   if exp_opower_name == "Exp. Point Power Level 3/S/MAX":
+      exp_opower = 5
+   elif exp_opower_name == "Exp. Point Power Level 2":
+      exp_opower = 2
+   elif exp_opower_name == "Exp. Point Power Level 1":
+      exp_opower = 1
+   elif exp_opower_name == "Exp. Point Power Level 1":
+      exp_opower = 0
+   if st.segmented_control('Press the Button Below for Your Results:', 'Results'):
+           xp_per_battle = int(gen_six_xp(species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot, diff_lang, lucky_egg, past_evo_level, high_friendship, exp_opower))
+           return xp_per_battle
    
    
         
