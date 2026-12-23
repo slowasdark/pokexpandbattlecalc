@@ -154,7 +154,35 @@ def gen_six_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_bat
    if exp_opower != 0:
       xp_gained_in_battle = math.trunc(xp_gained_in_battle*exp_opower_mult)
    return xp_gained_in_battle
-
+def gen_one_two_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, lucky_egg:bool, num_of_poke_in_battle:int, num_of_poke_in_party:int):
+      if trainer_faint == True:
+            trainer_faint_mult = 1.5
+      else:
+            trainer_faint_mult = 1
+      if ot == False:
+            ot_mult = 1.5
+      else:
+            ot_mult = 1
+            
+      if lucky_egg == True:
+            lucky_egg_mult = 1.5
+      else:
+            lucky_egg_mult = 1
+      
+      if was_in_battle == False and xp_share_on == True:
+            xp_gained_in_battle = math.trunc((((species_base/((num_of_poke_in_party*num_of_poke_in_battle*2)))*faint_level)/7)*trainer_faint_mult*ot_mult*lucky_egg_mult)
+            return xp_gained_in_battle
+      elif was_in_battle == True and xp_share_on == True:
+            
+            xp_gained_in_battle = math.trunc((((species_base/(num_of_poke_in_battle*2))*faint_level)/7)*trainer_faint_mult*ot_mult*lucky_egg_mult)
+            
+            xp_gained_in_battle_exp_all = math.trunc((((species_base/((num_of_poke_in_party*num_of_poke_in_battle*2)))*faint_level)/7)*trainer_faint_mult*ot_mult*lucky_egg_mult)
+            
+            xp_gained_in_battle = xp_gained_in_battle + xp_gained_in_battle_exp_all
+            return xp_gained_in_battle
+      else:
+            xp_gained_in_battle = math.trunc((((species_base/num_of_poke_in_battle)*faint_level)/7)*trainer_faint_mult*ot_mult*lucky_egg_mult)
+            return xp_gained_in_battle
 
 
 #########################################################################################################################################################################################################
