@@ -318,7 +318,7 @@ if which_calc == 'Gen 1 Battles to a Level':
               
             return num_of_battles
         
-         num_of_battle = how_many_battles(current_level, wanted_level, xp_type, xp_to_next, you_care, species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot, diff_lang, lucky_egg, past_evo_level, high_friendship, exp_opower)
+         num_of_battle = how_many_battles(current_level, wanted_level, xp_type, xp_to_next, you_care, species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot lucky_egg)
          st.markdown(f'You would need :green[{num_of_battle}] battles to train {pokemon_train}.')
   
 if which_calc == 'Gen 6 Battles to a Level':
