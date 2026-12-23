@@ -309,7 +309,7 @@ if which_calc == 'Gen 1 Battles to a Level':
             num_of_battles = 0
             xp_need = int(xp_needed(current_level, wanted_level, xp_type, xp_to_next, you_care))
             print(xp_need)
-            xp_per_battle = int(gen_one_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, lucky_egg:bool, num_of_poke_in_battle:int, num_of_poke_in_party:int))
+            xp_per_battle = int(gen_one_xp(species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot, lucky_egg, num_of_poke_in_battle, num_of_poke_in_party))
             print(xp_per_battle)
             while xp_need > 0:
                num_of_battles += 1
