@@ -1,6 +1,147 @@
 import streamlit as st
 import math
+# XP Formulas
+def get_xp_fast(current_level: int) -> int:
+   if (current_level < 0):
+      xp = 0
+      return xp   
+   xp = math.trunc((4*(current_level)**3)/5)
+   return xp
 
+def get_xp_med_fast(current_level: int) -> int:
+   if (current_level < 0):
+      xp = 0
+      return xp  
+   if (current_level == 1):
+      xp = 0
+      return xp    
+   xp = math.trunc((current_level)**3)
+   return xp
+
+def get_xp_med_slow(current_level: int) -> int:
+   if (current_level < 0):
+      xp = 0
+      return xp
+   if (current_level == 1):
+      xp = 0
+      return xp   
+   xp = math.trunc(((6/5)*(current_level)**3)-(15*(current_level)**2)+(100*current_level)-140)
+   return xp
+
+def get_xp_slow(current_level: int) -> int:
+   if (current_level < 0):
+      xp = 0
+      return xp 
+   if (current_level == 1):
+      xp = 0
+      return xp    
+   xp = math.trunc((5*(current_level)**3)/4)
+   return xp
+
+def get_xp_erratic(current_level: int) -> int:
+   if (current_level < 0):
+      xp = 0
+      return xp   
+   if (current_level < 50):
+      xp = math.trunc(((current_level**3)*(100 - current_level))/50)
+   elif (50 <= current_level < 68):
+      xp = math.trunc(((current_level**3)*(150 - current_level))/100)
+   elif (68 <= current_level < 98):
+      xp = math.trunc(((current_level**3)*math.trunc(((1911 - 10*current_level)/3)))/500)
+   elif (98 <= current_level <= 100):
+      xp = math.trunc(((current_level**3)*(160-current_level))/100)
+   return xp
+
+def get_xp_fluctuating(current_level: int) -> int:
+   if (current_level < 0):
+      xp = 0
+      return xp   
+   if (current_level < 15):
+      xp = math.trunc(((current_level**3)*(math.trunc(((current_level + 1)/3)) + 24))/50)
+   elif (15 <= current_level < 36):
+      xp = math.trunc((((current_level**3)*(current_level + 14))/50))
+   elif (36 <= current_level <= 100):
+      xp = math.trunc((((current_level**3)*(math.trunc((current_level/2)) + 32))/50))
+   return xp
+
+#you_care meaning, does user care about xp already in level.
+def xp_needed(current_level:int, wanted_level:int, xp_type:str, xp_to_next:int, you_care:bool):
+   if you_care == True:
+      if xp_type == "Fast":
+         xp_needed = (get_xp_fast(wanted_level) - get_xp_fast(current_level+1)) + xp_to_next
+      elif xp_type == "Medium Fast":
+         xp_needed =(get_xp_med_fast(wanted_level) - get_xp_med_fast(current_level+1)) + xp_to_next
+      elif xp_type == "Medium Slow":
+         xp_needed =(get_xp_med_slow(wanted_level) - get_xp_med_slow(current_level+1)) + xp_to_next   
+      elif xp_type == "Slow":
+         xp_needed =(get_xp_slow(wanted_level) - get_xp_slow(current_level+1)) + xp_to_next  
+      elif xp_type == "Fluctuating":
+         xp_needed =(get_xp_fluctuating(wanted_level) - get_xp_fluctuating(current_level+1)) + xp_to_next    
+      elif xp_type == "Erratic":
+         xp_needed = (get_xp_erratic(wanted_level) - get_xp_erratic(current_level+1)) + xp_to_next       
+   else:
+      if xp_type == "Fast":
+         xp_needed =(get_xp_fast(wanted_level) - get_xp_fast(current_level))      
+      elif xp_type == "Medium Fast":
+         xp_needed =(get_xp_med_fast(wanted_level) - get_xp_med_fast(current_level)) 
+      elif xp_type == "Medium Slow":
+         xp_needed =(get_xp_med_slow(wanted_level) - get_xp_med_slow(current_level)) 
+      elif xp_type == "Slow":
+         xp_needed =(get_xp_slow(wanted_level) - get_xp_slow(current_level)) 
+      elif xp_type == "Fluctuating":
+         xp_needed =(get_xp_fluctuating(wanted_level) - get_xp_fluctuating(current_level)) 
+      elif xp_type == "Erratic":
+         xp_needed =(get_xp_erratic(wanted_level) - get_xp_erratic(current_level))        
+   return xp_needed
+def gen_six_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, diff_lang: bool, lucky_egg:bool, past_evo_level:bool, high_friendship:bool, exp_opower:int) -> int:
+
+   if trainer_faint == True:
+      trainer_faint_mult = 1.5
+   else:
+      trainer_faint_mult = 1
+
+   if was_in_battle == False and xp_share_on == True:
+      xp_share_mult = 2
+   else:
+      xp_share_mult = 1
+
+   if ot == False and diff_lang == True:
+      ot_mult = 1.7
+   elif ot == False:
+      ot_mult = 1.5
+   else:
+      ot_mult = 1
+      
+   if lucky_egg == True:
+      lucky_egg_mult = 1.5
+   else:
+      lucky_egg_mult = 1
+   
+   if past_evo_level == True:
+      past_evo_level_mult = (4915/4096)
+   else:
+      past_evo_level_mult = 1
+      
+   if high_friendship == True:
+      high_friendship_mult = 1.2
+   else:
+      high_friendship_mult = 1
+   
+   
+   if exp_opower == 5 or exp_opower == 4 or exp_opower == 3:
+      exp_opower_mult = 2
+   elif exp_opower == 2:
+      exp_opower_mult = 1.5
+   elif exp_opower == 1:
+      exp_opower_mult = 1.2
+   elif exp_opower == 0:
+      exp_opower_mult = 1   
+      
+   xp_gained_in_battle = math.trunc(((species_base*faint_level)/7)*trainer_faint_mult*(1/xp_share_mult)*ot_mult*lucky_egg_mult*past_evo_level_mult*high_friendship_mult)
+   
+   if exp_opower != 0:
+      xp_gained_in_battle = math.trunc(xp_gained_in_battle*exp_opower_mult)
+   return xp_gained_in_battle
 which_calc = st.segmented_control('Calculators', ['Gen 6 Battles to a Level', 'Gen 6 Battle Experience'])
 if which_calc == 'Gen 6 Battles to a Level':
         
@@ -126,148 +267,7 @@ if which_calc == 'Gen 6 Battles to a Level':
         exp_opower = 0
     
     if st.segmented_control('Press the Button Below for Your Results:', 'Results'):
-        # XP Formulas
-        def get_xp_fast(current_level: int) -> int:
-           if (current_level < 0):
-              xp = 0
-              return xp   
-           xp = math.trunc((4*(current_level)**3)/5)
-           return xp
-    
-        def get_xp_med_fast(current_level: int) -> int:
-           if (current_level < 0):
-              xp = 0
-              return xp  
-           if (current_level == 1):
-              xp = 0
-              return xp    
-           xp = math.trunc((current_level)**3)
-           return xp
-    
-        def get_xp_med_slow(current_level: int) -> int:
-           if (current_level < 0):
-              xp = 0
-              return xp
-           if (current_level == 1):
-              xp = 0
-              return xp   
-           xp = math.trunc(((6/5)*(current_level)**3)-(15*(current_level)**2)+(100*current_level)-140)
-           return xp
-    
-        def get_xp_slow(current_level: int) -> int:
-           if (current_level < 0):
-              xp = 0
-              return xp 
-           if (current_level == 1):
-              xp = 0
-              return xp    
-           xp = math.trunc((5*(current_level)**3)/4)
-           return xp
-    
-        def get_xp_erratic(current_level: int) -> int:
-           if (current_level < 0):
-              xp = 0
-              return xp   
-           if (current_level < 50):
-              xp = math.trunc(((current_level**3)*(100 - current_level))/50)
-           elif (50 <= current_level < 68):
-              xp = math.trunc(((current_level**3)*(150 - current_level))/100)
-           elif (68 <= current_level < 98):
-              xp = math.trunc(((current_level**3)*math.trunc(((1911 - 10*current_level)/3)))/500)
-           elif (98 <= current_level <= 100):
-              xp = math.trunc(((current_level**3)*(160-current_level))/100)
-           return xp
-    
-        def get_xp_fluctuating(current_level: int) -> int:
-           if (current_level < 0):
-              xp = 0
-              return xp   
-           if (current_level < 15):
-              xp = math.trunc(((current_level**3)*(math.trunc(((current_level + 1)/3)) + 24))/50)
-           elif (15 <= current_level < 36):
-              xp = math.trunc((((current_level**3)*(current_level + 14))/50))
-           elif (36 <= current_level <= 100):
-              xp = math.trunc((((current_level**3)*(math.trunc((current_level/2)) + 32))/50))
-           return xp
-    
-        #you_care meaning, does user care about xp already in level.
-        def xp_needed(current_level:int, wanted_level:int, xp_type:str, xp_to_next:int, you_care:bool):
-           if you_care == True:
-              if xp_type == "Fast":
-                 xp_needed = (get_xp_fast(wanted_level) - get_xp_fast(current_level+1)) + xp_to_next
-              elif xp_type == "Medium Fast":
-                 xp_needed =(get_xp_med_fast(wanted_level) - get_xp_med_fast(current_level+1)) + xp_to_next
-              elif xp_type == "Medium Slow":
-                 xp_needed =(get_xp_med_slow(wanted_level) - get_xp_med_slow(current_level+1)) + xp_to_next   
-              elif xp_type == "Slow":
-                 xp_needed =(get_xp_slow(wanted_level) - get_xp_slow(current_level+1)) + xp_to_next  
-              elif xp_type == "Fluctuating":
-                 xp_needed =(get_xp_fluctuating(wanted_level) - get_xp_fluctuating(current_level+1)) + xp_to_next    
-              elif xp_type == "Erratic":
-                 xp_needed = (get_xp_erratic(wanted_level) - get_xp_erratic(current_level+1)) + xp_to_next       
-           else:
-              if xp_type == "Fast":
-                 xp_needed =(get_xp_fast(wanted_level) - get_xp_fast(current_level))      
-              elif xp_type == "Medium Fast":
-                 xp_needed =(get_xp_med_fast(wanted_level) - get_xp_med_fast(current_level)) 
-              elif xp_type == "Medium Slow":
-                 xp_needed =(get_xp_med_slow(wanted_level) - get_xp_med_slow(current_level)) 
-              elif xp_type == "Slow":
-                 xp_needed =(get_xp_slow(wanted_level) - get_xp_slow(current_level)) 
-              elif xp_type == "Fluctuating":
-                 xp_needed =(get_xp_fluctuating(wanted_level) - get_xp_fluctuating(current_level)) 
-              elif xp_type == "Erratic":
-                 xp_needed =(get_xp_erratic(wanted_level) - get_xp_erratic(current_level))        
-           return xp_needed
-        def gen_six_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, diff_lang: bool, lucky_egg:bool, past_evo_level:bool, high_friendship:bool, exp_opower:int) -> int:
        
-           if trainer_faint == True:
-              trainer_faint_mult = 1.5
-           else:
-              trainer_faint_mult = 1
-       
-           if was_in_battle == False and xp_share_on == True:
-              xp_share_mult = 2
-           else:
-              xp_share_mult = 1
-       
-           if ot == False and diff_lang == True:
-              ot_mult = 1.7
-           elif ot == False:
-              ot_mult = 1.5
-           else:
-              ot_mult = 1
-              
-           if lucky_egg == True:
-              lucky_egg_mult = 1.5
-           else:
-              lucky_egg_mult = 1
-           
-           if past_evo_level == True:
-              past_evo_level_mult = (4915/4096)
-           else:
-              past_evo_level_mult = 1
-              
-           if high_friendship == True:
-              high_friendship_mult = 1.2
-           else:
-              high_friendship_mult = 1
-           
-           
-           if exp_opower == 5 or exp_opower == 4 or exp_opower == 3:
-              exp_opower_mult = 2
-           elif exp_opower == 2:
-              exp_opower_mult = 1.5
-           elif exp_opower == 1:
-              exp_opower_mult = 1.2
-           elif exp_opower == 0:
-              exp_opower_mult = 1   
-              
-           xp_gained_in_battle = math.trunc(((species_base*faint_level)/7)*trainer_faint_mult*(1/xp_share_mult)*ot_mult*lucky_egg_mult*past_evo_level_mult*high_friendship_mult)
-           
-           if exp_opower != 0:
-              xp_gained_in_battle = math.trunc(xp_gained_in_battle*exp_opower_mult)
-           return xp_gained_in_battle
            
            
         def how_many_battles(current_level:int, wanted_level:int, xp_type:str, xp_to_next:int, you_care:bool, species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, diff_lang: bool, lucky_egg:bool, past_evo_level:bool, high_friendship:bool, exp_opower:int):
