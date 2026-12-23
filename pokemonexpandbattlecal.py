@@ -247,7 +247,7 @@ if which_calc == 'Gen 1 Battles to a Level':
    if (num_of_poke_in_battle.isdigit() == False) or (int(num_of_poke_in_battle) < 1) or (int(num_of_poke_in_battle) > 6):
         st.markdown(
             """
-            :red[Please Enter a Valid Level or Default of 1 party members will be applied]
+            :red[Please Enter a Valid Level or Default of 1 Party Members will be applied]
             """
         )
         num_of_poke_in_battle = 1
