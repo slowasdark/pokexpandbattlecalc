@@ -303,20 +303,20 @@ if which_calc == 'Gen 1 Battles to a Level':
                 xp_to_next = 1
             else:
                 xp_to_next = int(xp_to_next)
-         if st.segmented_control('Press the Button Below for Your Results:', 'Results'):
-           def how_many_battles(current_level:int, wanted_level:int, xp_type:str, xp_to_next:int, you_care:bool, species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, lucky_egg:bool):
+   if st.segmented_control('Press the Button Below for Your Results:', 'Results'):
+         def how_many_battles(current_level:int, wanted_level:int, xp_type:str, xp_to_next:int, you_care:bool, species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, lucky_egg:bool):
            
-           num_of_battles = 0
-           xp_need = int(xp_needed(current_level, wanted_level, xp_type, xp_to_next, you_care))
-           print(xp_need)
-           xp_per_battle = int(gen_one_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, lucky_egg:bool, num_of_poke_in_battle:int, num_of_poke_in_party:int))
-           print(xp_per_battle)
-           while xp_need > 0:
-              num_of_battles += 1
-              xp_need = xp_need - xp_per_battle
-              print(xp_need)
+            num_of_battles = 0
+            xp_need = int(xp_needed(current_level, wanted_level, xp_type, xp_to_next, you_care))
+            print(xp_need)
+            xp_per_battle = int(gen_one_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, lucky_egg:bool, num_of_poke_in_battle:int, num_of_poke_in_party:int))
+            print(xp_per_battle)
+            while xp_need > 0:
+               num_of_battles += 1
+               xp_need = xp_need - xp_per_battle
+               print(xp_need)
               
-           return num_of_battles
+            return num_of_battles
         
         num_of_battle = how_many_battles(current_level, wanted_level, xp_type, xp_to_next, you_care, species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot, diff_lang, lucky_egg, past_evo_level, high_friendship, exp_opower)
         st.markdown(f'You would need :green[{num_of_battle}] battles to train {pokemon_train}.')
