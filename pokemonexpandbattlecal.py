@@ -396,6 +396,7 @@ elif which_calc == 'Gen 6 Battle Experience':
    if st.segmented_control('Press the Button Below for Your Results:', 'Results'):
            xp_per_battle = int(gen_six_xp(species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot, diff_lang, lucky_egg, past_evo_level, high_friendship, exp_opower))
            st.markdown(f'You would get :green[{xp_per_battle}] Experience Points.')
+st.markdown(':purple[Please send bug reports or suggestion to: https://docs.google.com/forms/d/e/1FAIpQLSeZcW4QWJumbEB4o_Gcc-ghgVvIVXZDFgSVO-84FCxVF7M4qg/]')
 st.markdown(':orange[This Calculator is not associatied, affiliated or otherwise with The Pokemon Company International, or any of it\'s shareholders]')
 
    
