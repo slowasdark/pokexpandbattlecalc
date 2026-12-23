@@ -253,6 +253,36 @@ if which_calc == 'Gen 1 Battles to a Level':
         num_of_poke_in_battle = 1
    else:
         num_of_poke_in_battle = int(current_level)
+   if st.toggle("Advanced Controls (Lucky Egg, OT, High Affection, Exp Share, and etc)"):
+        if st.toggle(f"Does your {pokemon_train} Have a Lucky Egg?"):
+            lucky_egg = True
+        if st.toggle("Is the Exp. All in your Bag?"):
+            xp_share_on = True
+        if st.toggle(f"Does {pokemon_train} only stay in the party during Training?"):
+            was_in_battle = False
+        
+        if (was_in_battle == False and xp_share_on == False):
+            st.markdown(
+                """:red[Pokemon will get no exp from battle, use it in battle or turn on exp share.]"""
+            )
+        if st.toggle(f"Are these {enemy_pokemon} owned by a Trainer?"):
+            trainer_faint = True
+        if st.toggle(f"Are you NOT the Original Trainer of {pokemon_train}?"):
+            ot = False
+        if st.toggle(f"Do you care about any Experience that {pokemon_train} may already have in it\'s current level?"):
+            you_care = True
+            xp_to_next = st.text_input(f"How much Experience does {pokemon_train} have left in its current level (You can check in {pokemon_train}\'s summary screen.')")
+            
+            if str(xp_to_next).isdigit() == False or int(xp_to_next) < 0:
+                st.markdown(
+                    """
+                    :red[Enter a Valid Value of Experience or a default of 1 Experience Points left will be applied.]
+                    """
+                )
+                xp_to_next = 1
+            else:
+                xp_to_next = int(xp_to_next)
+  
 if which_calc == 'Gen 6 Battles to a Level':
     
     current_level = 2
