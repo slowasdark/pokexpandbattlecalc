@@ -199,6 +199,7 @@ st.markdown(':green[All Data Comes from Bulbagarden under the Attribution-NonCom
 
 if which_calc == 'Gen 1 Battles to a Level':
    xp_to_next = 1
+   num_of_poke_in_party = 1
    you_care = False
    trainer_faint = False
    xp_share_on = False
@@ -260,12 +261,24 @@ if which_calc == 'Gen 1 Battles to a Level':
         )
         num_of_poke_in_battle = 1
    else:
-        num_of_poke_in_battle = int(current_level)
+        num_of_poke_in_battle = int(num_of_poke_in_battle)
    if st.toggle("Advanced Controls (Lucky Egg, OT, High Affection, Exp Share, and etc)"):
         if st.toggle(f"Does your {pokemon_train} Have a Lucky Egg?"):
             lucky_egg = True
         if st.toggle("Is the Exp. All in your Bag?"):
             xp_share_on = True
+        if xp_share_on == True:
+            num_of_poke_in_party = st.text_input('How many Pokemon are in your party?')
+            if (num_of_poke_in_party.isdigit() == False) or (int(num_of_poke_in_party) < 1) or (int(num_of_poke_in_party) > 6):
+              st.markdown(
+               """
+               :red[Please Enter a Valid Level or Default of 1 Party Members will be applied]
+               """
+              )
+              num_of_poke_in_party = 1
+         else:
+              num_of_poke_in_party = int(num_of_poke_in_party)
+            
         if st.toggle(f"Does {pokemon_train} only stay in the party during Training?"):
             was_in_battle = False
         
@@ -290,6 +303,23 @@ if which_calc == 'Gen 1 Battles to a Level':
                 xp_to_next = 1
             else:
                 xp_to_next = int(xp_to_next)
+         if st.segmented_control('Press the Button Below for Your Results:', 'Results'):
+           def how_many_battles(current_level:int, wanted_level:int, xp_type:str, xp_to_next:int, you_care:bool, species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, lucky_egg:bool):
+           
+           num_of_battles = 0
+           xp_need = int(xp_needed(current_level, wanted_level, xp_type, xp_to_next, you_care))
+           print(xp_need)
+           xp_per_battle = int(gen_one_xp(species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, lucky_egg:bool, num_of_poke_in_battle:int, num_of_poke_in_party:int))
+           print(xp_per_battle)
+           while xp_need > 0:
+              num_of_battles += 1
+              xp_need = xp_need - xp_per_battle
+              print(xp_need)
+              
+           return num_of_battles
+        
+        num_of_battle = how_many_battles(current_level, wanted_level, xp_type, xp_to_next, you_care, species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot, diff_lang, lucky_egg, past_evo_level, high_friendship, exp_opower)
+        st.markdown(f'You would need :green[{num_of_battle}] battles to train {pokemon_train}.')
   
 if which_calc == 'Gen 6 Battles to a Level':
     
