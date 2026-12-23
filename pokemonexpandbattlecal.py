@@ -292,14 +292,14 @@ elif which_calc == 'Gen 6 Battle Experience':
    species_base = species_base_dict[enemy_pokemon]
    faint_level = st.text_input(f"What is the Average Level of the {enemy_pokemon}s you will be Battling?")
     
-    if str(faint_level).isdigit() == False or int(faint_level) < 0 or int(faint_level) > 100:
+   if str(faint_level).isdigit() == False or int(faint_level) < 0 or int(faint_level) > 100:
         st.markdown(
             """
             :red[Please Enter a Valid Level or Default of Level 50 will be applied]
             """
         )
         faint_level = 50
-    else:
+   else:
         faint_level = int(faint_level)
    
    
