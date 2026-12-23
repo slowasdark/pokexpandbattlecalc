@@ -276,7 +276,7 @@ if which_calc == 'Gen 1 Battles to a Level':
                """
               )
               num_of_poke_in_party = 1
-         else:
+            else:
               num_of_poke_in_party = int(num_of_poke_in_party)
             
         if st.toggle(f"Does {pokemon_train} only stay in the party during Training?"):
