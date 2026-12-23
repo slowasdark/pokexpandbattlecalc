@@ -304,7 +304,7 @@ if which_calc == 'Gen 1 Battles to a Level':
             else:
                 xp_to_next = int(xp_to_next)
    if st.segmented_control('Press the Button Below for Your Results:', 'Results'):
-         def how_many_battles(current_level:int, wanted_level:int, xp_type:str, xp_to_next:int, you_care:bool, species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, lucky_egg:bool):
+         def how_many_battles(current_level:int, wanted_level:int, xp_type:str, xp_to_next:int, you_care:bool, species_base:int, faint_level:int, trainer_faint:bool, was_in_battle:bool, xp_share_on:bool, ot:bool, lucky_egg:bool, num_of_poke_in_battle:int, num_of_poke_in_party:int):
            
             num_of_battles = 0
             xp_need = int(xp_needed(current_level, wanted_level, xp_type, xp_to_next, you_care))
