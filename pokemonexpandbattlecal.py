@@ -501,7 +501,7 @@ if which_calc == 'Gen 2 Battles to a Level':
         if st.toggle("Does at least one pokemon have the exp share?"):
             xp_share_on = True
         if xp_share_on == True:
-            num_of_poke_with_xp_share = st.text_input('How many Pokemon are in your party and unfainted?')
+            num_of_poke_with_xp_share = st.text_input('How many unfainted Pokemon are in your party with the exp share?')
             if (num_of_poke_with_xp_share.isdigit() == False) or (int(num_of_poke_with_xp_share) < 1) or (int(num_of_poke_with_xp_share) > 6):
               st.markdown(
                """
