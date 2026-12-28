@@ -631,7 +631,7 @@ if which_calc == 'Gen 2 Battle Experience':
    
       
    if st.segmented_control('Press the Button Below for Your Results:', 'Results'):
-         xp_per_battle = int(gen_two_xp(species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot, lucky_egg, num_of_poke_in_battle, num_of_poke_in_party))
+         xp_per_battle = int(gen_two_xp(species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot, lucky_egg, num_of_poke_in_battle, num_of_poke_with_xp_share))
          st.markdown(f'You would get :green[{xp_per_battle}] Experience Points.')
 
 if which_calc == 'Gen 6 Battles to a Level':
