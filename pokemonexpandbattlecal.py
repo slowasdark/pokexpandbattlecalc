@@ -323,6 +323,7 @@ if which_calc == 'Gen 1 Battles to a Level':
 
 
 if which_calc == 'Gen 1 Battle Experience':
+   xp_per_battle = 0
    xp_to_next = 1
    num_of_poke_in_party = 1
    you_care = False
@@ -429,7 +430,7 @@ if which_calc == 'Gen 1 Battle Experience':
             else:
                 xp_to_next = int(xp_to_next)
    
-         
+      
    if st.segmented_control('Press the Button Below for Your Results:', 'Results'):
          xp_per_battle = int(gen_one_xp(species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot, lucky_egg, num_of_poke_in_battle, num_of_poke_in_party))
    st.markdown(f'You would get :green[{xp_per_battle}] Experience Points.')
