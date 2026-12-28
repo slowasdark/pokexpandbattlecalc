@@ -433,7 +433,7 @@ if which_calc == 'Gen 1 Battle Experience':
       
    if st.segmented_control('Press the Button Below for Your Results:', 'Results'):
          xp_per_battle = int(gen_one_xp(species_base, faint_level, trainer_faint, was_in_battle, xp_share_on, ot, lucky_egg, num_of_poke_in_battle, num_of_poke_in_party))
-   st.markdown(f'You would get :green[{xp_per_battle}] Experience Points.')
+         st.markdown(f'You would get :green[{xp_per_battle}] Experience Points.')
 
 
 
